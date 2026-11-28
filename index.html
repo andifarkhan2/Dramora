@@ -6,6 +6,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dramora - Streaming Drama</title>
 <style>
+.clips-section {
+  padding: 10px 0 25px;
+}
+.clip-row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 0 15px 15px;
+  scroll-snap-type: x mandatory;
+}
+.clip-card {
+  flex: 0 0 170px;
+  scroll-snap-align: start;
+  background: #171c2a;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.clip-card video {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  background: #050505;
+}
+.clip-info {
+  padding: 10px;
+}
+.clip-info h3 {
+  font-size: 14px;
+  margin: 0 0 7px;
+}
+.clip-info p {
+  font-size: 11px;
+  color: #b8a4ff;
+  margin: 0;
+}
+.clip-row::-webkit-scrollbar {
+  height: 5px;
+}
+
 *{box-sizing:border-box}
 body{
  margin:0;
