@@ -1,1 +1,204 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dramora - Streaming Drama</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b0d14;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#111522;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+header button{
+ background:none;border:0;color:white;font-size:23px;
+}
+.search{padding:15px}
+.search input{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #34394a;background:#171c2a;
+ color:white;font-size:15px;
+}
+.categories{
+ display:flex;gap:10px;overflow-x:auto;padding:0 15px 15px;
+}
+.categories button{
+ white-space:nowrap;padding:10px 18px;border-radius:20px;
+ border:1px solid #393e50;background:#171c2a;color:white;
+}
+.categories button.active{background:#7654df;border-color:#7654df}
+h2{padding:0 15px;font-size:19px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;padding:0 15px 25px;
+}
+.card{
+ background:#171c2a;border-radius:12px;overflow:hidden;
+ cursor:pointer;
+}
+.poster{
+ height:190px;display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ padding:15px;font-size:23px;font-weight:bold;
+ background:linear-gradient(145deg,#493b83,#171c2a);
+}
+.card:nth-child(2n) .poster{
+ background:linear-gradient(145deg,#9b456c,#171c2a);
+}
+.info{padding:12px}
+.info h3{font-size:15px;margin:0 0 8px}
+.info p{font-size:12px;color:#a9afc1;margin:0}
+.tag{color:#b8a4ff!important;margin-top:8px!important}
+footer{
+ text-align:center;color:#777;padding:25px;font-size:12px;
+}
+.modal{
+ display:none;position:fixed;inset:0;background:#000e;
+ z-index:10;overflow:auto;padding:20px;
+}
+.modal-content{
+ max-width:500px;margin:30px auto;background:#171c2a;
+ border-radius:15px;padding:20px;
+}
+.close{float:right;background:none;color:white;border:0;font-size:25px}
+.player{
+ background:#050505;height:210px;display:flex;
+ align-items:center;justify-content:center;
+ color:#aaa;border-radius:10px;margin:15px 0;
+}
+.play{
+ background:#7654df;color:white;border:0;padding:13px 20px;
+ border-radius:9px;font-size:15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">DRAMORA</div>
+ <button onclick="window.scrollTo(0,0)">⌂</button>
+</header>
+
+<div class="search">
+ <input id="search" type="text"
+ placeholder="Cari drama favorit..."
+ oninput="render()">
+</div>
+
+<div class="categories">
+ <button class="active" onclick="filter('Semua',this)">Semua</button>
+ <button onclick="filter('Romantis',this)">Romantis</button>
+ <button onclick="filter('Action',this)">Action</button>
+ <button onclick="filter('Komedi',this)">Komedi</button>
+ <button onclick="filter('Thriller',this)">Thriller</button>
+</div>
+
+<h2>Drama Populer</h2>
+<div class="grid" id="catalog"></div>
+
+<footer>© 2026 Dramora. All Rights Reserved.</footer>
+
+<div class="modal" id="modal">
+ <div class="modal-content">
+  <button class="close" onclick="closeModal()">×</button>
+  <h2 id="detailTitle"></h2>
+  <p id="detailCategory"></p>
+  <p id="detailDescription"></p>
+  <div class="player" id="player">
+   Pilih tombol untuk membuka pemutar
+  </div>
+  <button class="play" onclick="playVideo()">Putar Video</button>
+ </div>
+</div>
+
+<script>
+const dramas=[
+ {title:"Cinta Terakhir",category:"Romantis",year:"2026",
+ desc:"Kisah dua orang yang bertemu dan menemukan arti cinta."},
+ {title:"Misi Rahasia",category:"Action",year:"2026",
+ desc:"Petualangan penuh misteri dan tantangan."},
+ {title:"Sahabat Selamanya",category:"Komedi",year:"2025",
+ desc:"Cerita persahabatan dengan berbagai kejadian lucu."},
+ {title:"Malam Misterius",category:"Thriller",year:"2026",
+ desc:"Sebuah misteri yang perlahan mulai terungkap."},
+ {title:"Janji Kita",category:"Romantis",year:"2025",
+ desc:"Perjalanan dua orang mengejar impian bersama."},
+ {title:"Operasi Terakhir",category:"Action",year:"2025",
+ desc:"Sebuah tim menghadapi misi yang menantang."}
+];
+
+let selected="Semua";
+let currentDrama=null;
+
+function render(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const list=dramas.filter(d=>
+  (selected==="Semua"||d.category===selected)&&
+  d.title.toLowerCase().includes(query)
+ );
+
+ document.getElementById("catalog").innerHTML=list.map((d)=>{
+  const index=dramas.indexOf(d);
+  return `
+  <div class="card" onclick="openDrama(${index})">
+   <div class="poster">${d.title}</div>
+   <div class="info">
+    <h3>${d.title}</h3>
+    <p>${d.year}</p>
+    <p class="tag">${d.category}</p>
+   </div>
+  </div>`;
+ }).join("");
+
+ if(!list.length){
+  document.getElementById("catalog").innerHTML=
+  "<p style='padding:15px'>Drama tidak ditemukan.</p>";
+ }
+}
+
+function filter(category,button){
+ selected=category;
+ document.querySelectorAll(".categories button")
+ .forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ render();
+}
+
+function openDrama(index){
+ currentDrama=dramas[index];
+ document.getElementById("detailTitle").textContent=currentDrama.title;
+ document.getElementById("detailCategory").textContent=
+ currentDrama.category+" • "+currentDrama.year;
+ document.getElementById("detailDescription").textContent=
+ currentDrama.desc;
+ document.getElementById("player").textContent=
+ "Pemutar video Dramora";
+ document.getElementById("modal").style.display="block";
+}
+
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+
+function playVideo(){
+ alert("Pemutar siap. Tambahkan URL video yang legal dan kamu miliki untuk mengaktifkan streaming.");
+}
+
+render();
+</script>
+</body>
+</html>
