@@ -4,68 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0d14">
 <title>Dramora - Streaming Drama</title>
-<style>
-.clips-section {
-  padding: 10px 0 25px;
-}
-.clip-row {
-  display: flex;
-  gap: 14px;
-  overflow-x: auto;
-  padding: 0 15px 15px;
-  scroll-snap-type: x mandatory;
-}
-.clip-card {
-  flex: 0 0 170px;
-  scroll-snap-align: start;
-  background: #171c2a;
-  border-radius: 13px;
-  overflow: hidden;
-}
-.clip-card video {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  background: #050505;
-}
-.clip-info {
-  padding: 10px;
-}
-.clip-info h3 {
-  font-size: 14px;
-  margin: 0 0 7px;
-}
-.clip-info p {
-  font-size: 11px;
-  color: #b8a4ff;
-  margin: 0;
-}
-.clip-row::-webkit-scrollbar {
-  height: 5px;
-}
 
+<style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#0b0d14;
- color:#fff;
+ margin:0;background:#0b0d14;color:white;
  font-family:Arial,sans-serif;
 }
 header{
- background:#111522;
- padding:18px;
- display:flex;
- justify-content:space-between;
+ position:sticky;top:0;z-index:5;
+ background:#111522;padding:17px;
+ display:flex;justify-content:space-between;
  align-items:center;
- position:sticky;
- top:0;
- z-index:5;
 }
 .logo{font-size:25px;font-weight:bold;color:#a78bfa}
-header button{
- background:none;border:0;color:white;font-size:23px;
-}
 .search{padding:15px}
 .search input{
  width:100%;padding:14px;border-radius:12px;
@@ -73,26 +27,53 @@ header button{
  color:white;font-size:15px;
 }
 .categories{
- display:flex;gap:10px;overflow-x:auto;padding:0 15px 15px;
+ display:flex;gap:10px;overflow-x:auto;
+ padding:0 15px 15px;
 }
 .categories button{
- white-space:nowrap;padding:10px 18px;border-radius:20px;
- border:1px solid #393e50;background:#171c2a;color:white;
+ white-space:nowrap;padding:10px 18px;
+ border-radius:20px;border:1px solid #393e50;
+ background:#171c2a;color:white;
 }
-.categories button.active{background:#7654df;border-color:#7654df}
+.categories button.active{
+ background:#7654df;border-color:#7654df;
+}
 h2{padding:0 15px;font-size:19px}
+
+/* CUPLIKAN */
+.clips-section{padding:5px 0 20px}
+.clip-row{
+ display:flex;gap:14px;overflow-x:auto;
+ padding:0 15px 15px;
+ scroll-snap-type:x mandatory;
+}
+.clip-card{
+ flex:0 0 170px;scroll-snap-align:start;
+ background:#171c2a;border-radius:13px;
+ overflow:hidden;
+}
+.clip-card video{
+ width:100%;height:250px;
+ object-fit:cover;background:#050505;
+}
+.clip-info{padding:10px}
+.clip-info h3{font-size:14px;margin:0 0 7px}
+.clip-info p{font-size:11px;color:#b8a4ff;margin:0}
+.clip-row::-webkit-scrollbar{height:5px}
+
+/* KATALOG */
 .grid{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
  gap:14px;padding:0 15px 25px;
 }
 .card{
- background:#171c2a;border-radius:12px;overflow:hidden;
- cursor:pointer;
+ background:#171c2a;border-radius:12px;
+ overflow:hidden;cursor:pointer;
 }
 .poster{
  height:190px;display:flex;align-items:center;
  justify-content:center;text-align:center;
- padding:15px;font-size:23px;font-weight:bold;
+ padding:15px;font-size:22px;font-weight:bold;
  background:linear-gradient(145deg,#493b83,#171c2a);
 }
 .card:nth-child(2n) .poster{
@@ -102,39 +83,41 @@ h2{padding:0 15px;font-size:19px}
 .info h3{font-size:15px;margin:0 0 8px}
 .info p{font-size:12px;color:#a9afc1;margin:0}
 .tag{color:#b8a4ff!important;margin-top:8px!important}
+
 footer{
- text-align:center;color:#777;padding:25px;font-size:12px;
+ text-align:center;color:#777;
+ padding:25px;font-size:12px;
 }
 .modal{
- display:none;position:fixed;inset:0;background:#000e;
- z-index:10;overflow:auto;padding:20px;
+ display:none;position:fixed;inset:0;
+ background:#000e;z-index:10;
+ overflow:auto;padding:20px;
 }
 .modal-content{
- max-width:500px;margin:30px auto;background:#171c2a;
- border-radius:15px;padding:20px;
+ max-width:500px;margin:30px auto;
+ background:#171c2a;border-radius:15px;padding:20px;
 }
-.close{float:right;background:none;color:white;border:0;font-size:25px}
-.player{
- background:#050505;height:210px;display:flex;
- align-items:center;justify-content:center;
- color:#aaa;border-radius:10px;margin:15px 0;
+.close{
+ float:right;background:none;color:white;
+ border:0;font-size:25px;
 }
 .play{
- background:#7654df;color:white;border:0;padding:13px 20px;
- border-radius:9px;font-size:15px;
+ background:#7654df;color:white;border:0;
+ padding:13px 20px;border-radius:9px;
 }
 </style>
 </head>
+
 <body>
 
 <header>
  <div class="logo">DRAMORA</div>
- <button onclick="window.scrollTo(0,0)">⌂</button>
+ <button onclick="window.scrollTo(0,0)"
+ style="background:none;border:0;color:white;font-size:23px">⌂</button>
 </header>
 
 <div class="search">
- <input id="search" type="text"
- placeholder="Cari drama favorit..."
+ <input id="search" placeholder="Cari drama favorit..."
  oninput="render()">
 </div>
 
@@ -145,6 +128,44 @@ footer{
  <button onclick="filter('Komedi',this)">Komedi</button>
  <button onclick="filter('Thriller',this)">Thriller</button>
 </div>
+
+<!-- CUPLIKAN VIDEO -->
+<section class="clips-section">
+ <h2>Cuplikan Dramora 🎬</h2>
+ <div class="clip-row">
+
+  <div class="clip-card">
+   <video controls playsinline preload="none">
+    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4#t=0,30" type="video/mp4">
+   </video>
+   <div class="clip-info">
+    <h3>Big Buck Bunny</h3>
+    <p>Animasi • Blender Foundation</p>
+   </div>
+  </div>
+
+  <div class="clip-card">
+   <video controls playsinline preload="none">
+    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4#t=0,30" type="video/mp4">
+   </video>
+   <div class="clip-info">
+    <h3>Sintel</h3>
+    <p>Fantasi • Blender Foundation</p>
+   </div>
+  </div>
+
+  <div class="clip-card">
+   <video controls playsinline preload="none">
+    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4#t=0,30" type="video/mp4">
+   </video>
+   <div class="clip-info">
+    <h3>Tears of Steel</h3>
+    <p>Sci-Fi • Blender Foundation</p>
+   </div>
+  </div>
+
+ </div>
+</section>
 
 <h2>Drama Populer</h2>
 <div class="grid" id="catalog"></div>
@@ -157,8 +178,8 @@ footer{
   <h2 id="detailTitle"></h2>
   <p id="detailCategory"></p>
   <p id="detailDescription"></p>
-  <div class="player" id="player">
-   Pilih tombol untuk membuka pemutar
+  <div id="player" style="background:#050505;padding:40px;text-align:center;margin:15px 0">
+   Pemutar Dramora
   </div>
   <button class="play" onclick="playVideo()">Putar Video</button>
  </div>
@@ -190,17 +211,16 @@ function render(){
   d.title.toLowerCase().includes(query)
  );
 
- document.getElementById("catalog").innerHTML=list.map((d)=>{
-  const index=dramas.indexOf(d);
+ document.getElementById("catalog").innerHTML=list.map(d=>{
   return `
-  <div class="card" onclick="openDrama(${index})">
-   <div class="poster">${d.title}</div>
-   <div class="info">
-    <h3>${d.title}</h3>
-    <p>${d.year}</p>
-    <p class="tag">${d.category}</p>
-   </div>
-  </div>`;
+   <div class="card" onclick="openDrama(${dramas.indexOf(d)})">
+    <div class="poster">${d.title}</div>
+    <div class="info">
+     <h3>${d.title}</h3>
+     <p>${d.year}</p>
+     <p class="tag">${d.category}</p>
+    </div>
+   </div>`;
  }).join("");
 
  if(!list.length){
@@ -222,10 +242,7 @@ function openDrama(index){
  document.getElementById("detailTitle").textContent=currentDrama.title;
  document.getElementById("detailCategory").textContent=
  currentDrama.category+" • "+currentDrama.year;
- document.getElementById("detailDescription").textContent=
- currentDrama.desc;
- document.getElementById("player").textContent=
- "Pemutar video Dramora";
+ document.getElementById("detailDescription").textContent=currentDrama.desc;
  document.getElementById("modal").style.display="block";
 }
 
@@ -234,10 +251,11 @@ function closeModal(){
 }
 
 function playVideo(){
- alert("Pemutar siap. Tambahkan URL video yang legal dan kamu miliki untuk mengaktifkan streaming.");
+ alert("Video drama ini belum tersedia. Nantinya admin dapat menambahkan video yang memiliki izin tayang.");
 }
 
 render();
 </script>
 </body>
 </html>
+
